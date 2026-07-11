@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Dearest Wife</title>
+    <!-- Google Fonts for Elegant Typography -->
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cinzel:wght@400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --sea-light-blue: #E0F2FE;
+            --sea-mid-blue: #BAE6FD;
+            --ocean-depth: #7DD3FC;
+            --spider-lily-blue: #0284C7;
+            --spider-lily-glow: #38BDF8;
+            --text-dark: #0F172A;
+            --text-poetic: #1E3A8A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--sea-light-blue);
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        /* Ambient Ocean Background Layer */
+        .ocean-floor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, var(--sea-light-blue) 0%, var(--sea-mid-blue) 100%);
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        /* Light rays filtering through water */
+        .light-rays {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% -20%, rgba(255,255,255,0.4) 0%, transparent 70%);
+            opacity: 0.7;
+            pointer-events: none;
+        }
+
+        /* Phase 1: The Ritual of the Blue Spider Lily */
+        .flower-sanctuary {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: opacity 2s ease-in-out, visibility 2s;
+        }
+
+        .instruction-prompt {
+            font-family: 'Cinzel', serif;
+            font-size: 1.25rem;
+            color: var(--text-poetic);
+            letter-spacing: 3px;
+            margin-bottom: 2rem;
+            text-align: center;
+            text-shadow: 0 2px 4px rgba(255,255,255,0.5);
+            animation: pulseText 3s infinite ease-in-out;
+            max-width: 80%;
+        }
+
+        /* SVG Blue Spider Lily Container */
+        .lily-container {
+            width: 280px;
+            height: 280px;
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.3s ease;
+        }
+
+        .lily-container:hover {
+            transform: scale(1.05);
+        }
+
+        .lily-container:active {
+            transform: scale(0.98);
+        }
+
+        /* Stylized SVG path detailing the rare Blue Spider Lily */
+        .spider-lily-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 15px rgba(56, 189, 248, 0.6));
+            transition: filter 0.5s ease;
+        }
+
+        /* Ripple effect indicator on tap */
+        .click-counter-display {
+            position: absolute;
+            bottom: -3rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            color: var(--text-poetic);
+            opacity: 0.7;
+            letter-spacing: 2px;
+        }
+
+        /* Phase 2: Letter and Animated Characters Sanctuary */
+        .revelation-sanctuary {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 2.5s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+
+        /* Canvas container for the Parchment Scroll of Devotion */
+        .letter-scroll {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            width: 100%;
+            max-width: 650px;
+            max-height: 75vh;
+            padding: 3.5rem 2.5rem;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08), 
+                        inset 0 0 0 2px rgba(255,255,255,0.5);
+            overflow-y: auto;
+            position: relative;
+            z-index: 20;
+            border: 1px solid rgba(186, 230, 253, 0.4);
+        }
+
+        /* Custom Scrollbar Architecture */
+        .letter-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .letter-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .letter-scroll::-webkit-scrollbar-thumb {
+            background: var(--ocean-depth);
+            border-radius: 10px;
+        }
+
+        .letter-title {
+            font-family: 'Cinzel', serif;
+            color: var(--text-poetic);
+            font-size: 1.6rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            letter-spacing: 4px;
+            font-weight: 600;
+        }
+
+        .letter-body {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-dark);
+            font-size: 1.15rem;
+            line-height: 1.9;
+            text-align: justify;
+            white-space: pre-line;
+        }
+
+        /* Vector Illustration Canvas Layer for Character Animations */
+        .character-universe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 15;
+        }
+
+        /* Base class for structured vector illustrations */
+        .vector-illustration {
+            position: absolute;
+            user-select: none;
+            will-change: transform;
+        }
+
+        /* Animation Keyframes */
+        @keyframes pulseText {
+            0%, 100% { opacity: 0.6; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(-4px); }
+        }
+
+        @keyframes floatSnoopy {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(15px, -35px) rotate(8deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        @keyframes swimShark {
+            0% { transform: translateX(-150px) translateY(0) scaleX(1); }
+            49% { transform: translateX(calc(100vw + 150px)) translateY(-20px) scaleX(1); }
+            50% { transform: translateX(calc(100vw + 150px)) translateY(-20px) scaleX(-1); }
+            99% { transform: translateX(-150px) translateY(20px) scaleX(-1); }
+            100% { transform: translateX(-150px) translateY(0) scaleX(1); }
+        }
+
+        @keyframes floatCapybara {
+            0% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(-5deg); }
+            100% { transform: translateY(0) rotate(0deg); }
+        }
+
+        /* Character-specific positioning and mapping */
+        .snoopy-balloon {
+            bottom: 10%;
+            left: 5%;
+            width: 130px;
+            animation: floatSnoopy 7s infinite ease-in-out;
+        }
+
+        .silly-shark-1 {
+            top: 15%;
+            left: -150px;
+            width: 160px;
+            animation: swimShark 22s infinite linear;
+        }
+
+        .silly-shark-2 {
+            bottom: 15%;
+            left: -150px;
+            width: 140px;
+            animation: swimShark 18s infinite linear;
+            animation-delay: -7s;
+        }
+
+        .capybara-submerged {
+            bottom: 4%;
+            right: 8%;
+            width: 140px;
+            animation: floatCapybara 6s infinite ease-in-out;
+        }
+
+        /* Hidden Audio Element */
+        #love-theme {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Ambient Ocean Layer -->
+    <div class="ocean-floor">
+        <div class="light-rays"></div>
+    </div>
+
+    <!-- Phase 1: Lily Ritual Screen -->
+    <div class="flower-sanctuary" id="stage-flower">
+        <h1 class="instruction-prompt">Tap the rare blue spider lily twelve times to bloom my devotion</h1>
+        
+        <div class="lily-container" id="lily-trigger" onclick="handleLilyTap()">
+            <!-- Custom Vector Graphic for the Blue Spider Lily -->
+            <svg class="spider-lily-svg" viewBox="0 0 200 200" fill="none" xmlns="http://w3.org">
+                <!-- Stem -->
+                <path d="M100,100 Q95,150 90,200" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+                
+                <!-- Intricate, Curling Spider Lily Petals -->
+                <circle cx="100" cy="100" r="10" fill="#38BDF8" opacity="0.8"/>
+                <path d="M100,100 Q110,60 140,50 Q120,75 105,95" fill="#0284C7" opacity="0.9"/>
+                <path d="M100,100 Q90,60 60,50 Q80,75 95,95" fill="#0284C7" opacity="0.9"/>
+                <path d="M100,100 Q140,80 160,110 Q125,105 105,100" fill="#0369A1" opacity="0.9"/>
+                <path d="M100,100 Q60,80 40,110 Q75,105 95,100" fill="#0369A1" opacity="0.9"/>
+                <path d="M100,100 Q120,130 130,160 Q110,135 100,110" fill="#0C4A6E" opacity="0.8"/>
+                <path d="M100,100 Q80,130 70,160 Q90,135 100,110" fill="#0C4A6E" opacity="0.8"/>
+                
+                <!-- Long Filaments (The signature delicate 'spider' threads) -->
+                <path d="M100,95 C115,40 150,20 170,15" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M100,95 C85,40 50,20 30,15" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M102,100 C135,70 175,70 190,75" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M98,100 C65,70 25,70 10,75" stroke="#38BDF8" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M100,105 C130,130 160,160 165,180" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M100,105 C70,130 40,160 35,180" stroke="#0284C7" stroke-width="1.5" stroke-linecap="round"/>
+
+                <circle cx="170" cy="15" r="2.5" fill="#bae6fd"/>
+                <circle cx="30" cy="15" r="2.5" fill="#bae6fd"/>
+                <circle cx="190" cy="75" r="2.5" fill="#bae6fd"/>
+                <circle cx="10" cy="75" r="2.5" fill="#bae6fd"/>
+            </svg>
+        </div>
+        
+        <div class="click-counter-display" id="click-counter">0 / 12</div>
+    </div>
+
+    <!-- Phase 2: Letter and Animated Characters Sanctuary -->
+    <div class="revelation-sanctuary" id="stage-revelation">
+        <div class="character-universe">
+            <!-- Vector Illustration: Silly Shark One -->
+            <div class="vector-illustration silly-shark-1">
+                <svg viewBox="0 0 120 80" xmlns="http://w3.org">
+                    <path d="M10,40 C30,20 70,15 100,35 C110,42 115,50 105,52 C90,55 70,55 50,55 C30,55 15,50 10,40 Z" fill="#93C5FD"/>
+                    <path d="M10,40 L3,32 L5,40 L1,47 L10,42 Z" fill="#60A5FA"/>
+                    <circle cx="92" cy="32" r="5" fill="white"/>
+                    <circle cx="93" cy="32" r="2.5" fill="black"/>
+                    <path d="M85,44 Q90,48 93,43" stroke="white" stroke-width="1.5" fill="none"/>
+                </svg>
+            </div>
+
+            <!-- Vector Illustration: Silly Shark Two -->
+            <div class="vector-illustration silly-shark-2">
+                <svg viewBox="0 0 120 80" xmlns="http://w3.org">
+                    <path d="M10,40 C30,20 70,15 100,35 C110,42 115,50 105,52 C90,55 70,55 50,55 C30,55 15,50 10,40 Z" fill="#A5F3FC"/>
+                    <path d="M55,24 C60,8 70,3 73,10 C75,18 70,26 65,28 Z" fill="#22D3EE"/>
+                    <path d="M10,40 L3,32 L5,40 L1,47 L10,42 Z" fill="#22D3EE"/>
+                    <circle cx="90" cy="33" r="5" fill="white"/>
+                    <circle cx="90" cy="34" r="2" fill="black"/>
+                    <path d="M86,45 L89,42 L92,45 L95,42 L98,45" stroke="white" stroke-width="1.5" fill="none"/>
+                </svg>
+            </div>
+
+            <!-- Vector Illustration: Snoopy floating on a balloon -->
+            <div class="vector-illustration snoopy-balloon">
+                <svg viewBox="0 0 100 100" xmlns="http://w3.org">
+                    <ellipse cx="50" cy="75" rx="22" ry="11" fill="white" stroke="#1E293B" stroke-width="1.5"/>
+                    <circle cx="62" cy="72" r="9" fill="white" stroke="#1E293B" stroke-width="1.5"/>
+                    <circle cx="32" cy="75" r="4" fill="white" stroke="#1E293B" stroke-width="1.5"/>
+                    <circle cx="36" cy="78" r="4" fill="white" stroke="#1E293B" stroke-width="1.5"/>
+                </svg>
+            </div>
+
+            <!-- Vector Illustration: Capybara chilling under water -->
+            <div class="vector-illustration capybara-submerged">
+                <svg viewBox="0 0 110 90" xmlns="http://w3.org">
+                    <ellipse cx="55" cy="75" rx="45" ry="8" fill="none" stroke="#7DD3FC" stroke-width="2" opacity="0.5"/>
+                    <circle cx="62" cy="32" r="8" fill="#F97316"/>
+                    <circle cx="60" cy="30" r="2" fill="#FDBA74"/>
+                    <path d="M62,24 Q66,20 64,16 Q60,20 62,24" fill="#22C55E"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="letter-scroll">
+            <h2 class="letter-title">To the One Who Holds My Ocean</h2>
+            <div class="letter-body">
+                Hello to my Dearest Wife,
+
+                Like the rarest blue spider lily blooming in the quiet depths of an untouched sea, your presence in my life is a beautiful miracle. Twelve gentle steps brought us to this exact moment, mirroring the absolute devotion my heart holds for you every second of the day.
+
+                Every thought of you brings a wave of calm over my soul, much like the gentle music humming around us. You are my sanctuary, my quiet horizon, and the anchor to my drifting heart. In your smile, the world becomes infinitely brighter, and in your love, I have found my forever home, My safe space.
+
+                No matter how vast or unpredictable the tides of life may be, my love for you will remain as steady as the ocean depths, boundlessly deep and completely yours. Thankyou for always choosing us despite everything. I am so lucky and grateful to have you as MY WIFE^^
+
+                Forever and completely yours,
+                [Chi Chi]
+            </div>
+        </div>
+    </div>
+
+    <!-- Calming Instrumental Background Song -->
+    <audio id="love-theme" loop preload="auto">
+        <source src="https://soundhelix.com" type="audio/mp3">
+    </audio>
+
+    <script>
+        let tapCount = 0;
+        const targetTaps = 12;
+
+        const stageFlower = document.getElementById('stage-flower');
+        const stageRevelation = document.getElementById('stage-revelation');
+        const counterDisplay = document.getElementById('click-counter');
+        const lilyContainer = document.getElementById('lily-trigger');
+        const audioTrack = document.getElementById('love-theme');
+
+        function handleLilyTap() {
+            if (tapCount >= targetTaps) return;
+
+            tapCount++;
+            counterDisplay.innerText = `${tapCount} / ${targetTaps}`;
+
+            // Scale and glow feedback on every tap
+            const dynamicScale = 1 + (tapCount * 0.03);
+            const dynamicGlow = 15 + (tapCount * 3);
+            
+            // Scale is handled automatically by CSS hover/active states!
+            lilyContainer.querySelector('.spider-lily-svg').style.filter = `drop-shadow(0 0 ${dynamicGlow}px rgba(56, 189, 248, 0.9))`;
+
+            // Start playing audio early to satisfy browser policies
+            if (tapCount === 1) {
+                audioTrack.play().catch(err => console.log("Audio waiting..."));
+            }
+
+            if (tapCount === targetTaps) {
+                executeBeautifulTransition();
+            }
+        }
+
+        function executeBeautifulTransition() {
+            audioTrack.play().catch(err => console.log("Audio started."));
+            stageFlower.style.opacity = '0';
+            
+            setTimeout(() => {
+                stageFlower.style.display = 'none';
+                stageRevelation.style.display = 'flex';
+                stageRevelation.style.visibility = 'visible';
+                stageRevelation.offsetHeight; 
+                stageRevelation.style.opacity = '1';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
